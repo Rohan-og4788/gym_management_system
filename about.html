@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About - FitManage Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top left, #0b1120, #020617 55%, #111827);
+      color: #e5e7eb;
+      overflow: hidden;
+    }
+
+    .background-orbit {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .blur-circle {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(70px);
+      opacity: 0.7;
+    }
+
+    .blur-circle:nth-child(1) {
+      width: 260px;
+      height: 260px;
+      top: -40px;
+      left: -40px;
+      background: #4f46e5;
+    }
+
+    .blur-circle:nth-child(2) {
+      width: 260px;
+      height: 260px;
+      bottom: -40px;
+      right: -40px;
+      background: #22c55e;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 980px;
+    }
+
+    .card {
+      position: relative;
+      border-radius: 24px;
+      padding: 0;
+      background: rgba(15, 23, 42, 0.96);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(148, 163, 184, 0.35);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(
+        from 200deg,
+        rgba(56, 189, 248, 0.3),
+        rgba(129, 140, 248, 0.4),
+        rgba(236, 72, 153, 0.26),
+        transparent 65%
+      );
+      opacity: 0.9;
+      z-index: -2;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: 22px;
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.97), #020617);
+      z-index: -1;
+    }
+
+    .card-header-bar {
+      position: relative;
+      padding: 14px 26px 12px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1;
+    }
+
+    .card-header-bar h2 {
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+
+    .tag-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(34, 197, 94, 0.16);
+      color: #bbf7d0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-pill i {
+      font-size: 0.8rem;
+    }
+
+    .card-body {
+      padding: 22px 26px 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 28px;
+    }
+
+    /* Left column */
+    .headline {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #f9fafb;
+      margin-bottom: 8px;
+    }
+
+    .subhead {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      margin-bottom: 18px;
+      max-width: 34rem;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .stat-card {
+      min-width: 120px;
+      flex: 1;
+      border-radius: 16px;
+      padding: 10px 12px;
+      background: radial-gradient(circle at top left, rgba(59,130,246,0.14), rgba(15,23,42,0.9));
+      border: 1px solid rgba(59,130,246,0.4);
+    }
+
+    .stat-value {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .story {
+      font-size: 0.9rem;
+      color: #d1d5db;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .bullet-list {
+      margin-top: 4px;
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      list-style: none;
+    }
+
+    .bullet-list li {
+      margin-bottom: 6px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .bullet-list li i {
+      color: #22c55e;
+      margin-top: 3px;
+      font-size: 0.8rem;
+    }
+
+    /* Right column: mission / values */
+    .side-card {
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      background: linear-gradient(145deg, rgba(15,23,42,0.96), rgba(15,23,42,0.88));
+      border: 1px solid rgba(148,163,184,0.5);
+      box-shadow: 0 16px 40px rgba(15,23,42,0.85);
+    }
+
+    .side-section-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    .side-highlight {
+      font-size: 0.95rem;
+      color: #e5e7eb;
+      margin-bottom: 12px;
+    }
+
+    .side-highlight span {
+      color: #a5b4fc;
+      font-weight: 500;
+    }
+
+    .values-list {
+      margin-top: 4px;
+      list-style: none;
+      font-size: 0.85rem;
+      color: #d1d5db;
+    }
+
+    .values-list li {
+      margin-bottom: 10px;
+    }
+
+    .values-list strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .meta-row {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+
+    .meta-pill {
+      border-radius: 999px;
+      padding: 4px 9px;
+      border: 1px solid rgba(148,163,184,0.6);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-pill i {
+      font-size: 0.8rem;
+      color: #38bdf8;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 16px;
+      }
+
+      .card-body {
+        padding: 18px 18px 20px;
+      }
+
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-orbit">
+    <div class="blur-circle"></div>
+    <div class="blur-circle"></div>
+  </div>
+
+  <div class="wrapper">
+    <div class="card">
+      <div class="card-header-bar">
+        <h2>About FitManage Pro</h2>
+        <div class="tag-pill">
+          <i class="fas fa-dumbbell"></i>
+          Built for smart gyms
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="grid">
+          <!-- Left column -->
+          <section>
+            <h1 class="headline">Making gym management simple, fast, and stress‑free.</h1>
+            <p class="subhead">
+              FitManage Pro is a lightweight gym management platform designed for Indian fitness centres that want clean design, fast operations, and zero unnecessary complexity.
+            </p>
+
+            <div class="stats-row">
+              <div class="stat-card">
+                <div class="stat-value">3x faster</div>
+                <div class="stat-label">Member onboarding & fee collection</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">100% focus</div>
+                <div class="stat-label">On core gym workflows only</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">24/7</div>
+                <div class="stat-label">Access from any device</div>
+              </div>
+            </div>
+
+            <p class="story">
+              We started FitManage Pro after watching local gyms struggle with messy spreadsheets, WhatsApp follow‑ups,
+              and software that felt heavier than the actual workout. Our goal is to give owners a clean, modern tool
+              that handles members, fees, and basic analytics without getting in the way.
+            </p>
+
+            <ul class="bullet-list">
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span>Designed with a minimal, distraction‑free interface so staff can learn it in minutes, not days.</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span>Built using modern web tech with a focus on reliability, speed, and a smooth experience.</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span>Crafted specifically for small to mid‑size gyms, studios, and fitness clubs in India.</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Right column -->
+          <aside class="side-card">
+            <p class="side-section-title">Our mission</p>
+            <p class="side-highlight">
+              Help gym owners spend less time on admin and more time building a <span>stronger fitness community</span>.
+            </p>
+
+            <p class="side-section-title">What we care about</p>
+            <ul class="values-list">
+              <li>
+                <strong>Clarity over clutter.</strong><br />
+                Every screen should feel obvious, predictable, and easy to understand—no hidden tricks.
+              </li>
+              <li>
+                <strong>Real‑world workflows.</strong><br />
+                Features are based on how gyms actually operate: registrations, renewals, reminders, and collections.
+              </li>
+              <li>
+                <strong>Data you can trust.</strong><br />
+                Clean records, simple reports, and transparent history so you always know what’s happening.
+              </li>
+            </ul>
+
+            <div class="meta-row">
+              <div class="meta-pill">
+                <i class="fas fa-location-dot"></i>
+                Built in Pimpri, Maharashtra
+              </div>
+              <div class="meta-pill">
+                <i class="fas fa-code"></i>
+                Powered by modern web stack
+              </div>
+              <div class="meta-pill">
+                <i class="fas fa-heart"></i>
+                Crafted for Indian gyms
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

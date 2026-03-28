@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pay Gym Fees</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top left, #0b1120, #020617 55%, #111827);
+      color: #e5e7eb;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .card {
+      position: relative;
+      padding: 26px 24px 22px;
+      border-radius: 20px;
+      background: rgba(15, 23, 42, 0.96);
+      box-shadow:
+        0 22px 60px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(
+        from 210deg,
+        rgba(56, 189, 248, 0.25),
+        rgba(129, 140, 248, 0.35),
+        rgba(236, 72, 153, 0.22),
+        transparent 65%
+      );
+      opacity: 0.9;
+      z-index: -2;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: 18px;
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.92), #020617);
+      z-index: -1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .title-area h1 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #f9fafb;
+    }
+
+    .title-area p {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 3px;
+    }
+
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.2);
+      color: #bbf7d0;
+      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    }
+
+    .plan-tag {
+      font-size: 0.72rem;
+      color: #a5b4fc;
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .plan-tag span {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: #a5b4fc;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .field-row .field-group {
+      flex: 1;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-wrapper span.prefix {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      color: #9ca3af;
+      pointer-events: none;
+    }
+
+    .input-wrapper span.unit {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.8rem;
+      color: #9ca3af;
+      pointer-events: none;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.92);
+      color: #f9fafb;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.08s ease, background 0.18s ease;
+    }
+
+    input[type="number"]::placeholder {
+      color: #6b7280;
+      font-size: 0.85rem;
+    }
+
+    .input-wrapper input[type="number"].amount-input {
+      padding-left: 26px;
+      padding-right: 34px;
+    }
+
+    input[type="number"]:focus {
+      border-color: rgba(129, 140, 248, 0.98);
+      box-shadow:
+        0 0 0 1px rgba(129, 140, 248, 0.98),
+        0 0 28px rgba(129, 140, 248, 0.35);
+      background: rgba(15, 23, 42, 0.99);
+      transform: translateY(-1px);
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .summary-bar {
+      margin-top: 6px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(56, 189, 248, 0.02));
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #e5e7eb;
+    }
+
+    .summary-label {
+      opacity: 0.85;
+    }
+
+    .summary-value {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .summary-value.positive {
+      color: #4ade80;
+    }
+
+    .summary-value.zero {
+      color: #f97316;
+    }
+
+    .actions {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .button-primary {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: #f9fafb;
+      background: linear-gradient(130deg, #4f46e5, #22c55e);
+      box-shadow:
+        0 16px 32px rgba(79, 70, 229, 0.7),
+        0 0 0 1px rgba(248, 250, 252, 0.08);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    .button-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow:
+        0 20px 40px rgba(79, 70, 229, 0.8),
+        0 0 0 1px rgba(248, 250, 252, 0.12);
+    }
+
+    .button-primary:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow:
+        0 12px 26px rgba(79, 70, 229, 0.65),
+        0 0 0 1px rgba(248, 250, 252, 0.14);
+    }
+
+    .footer-note {
+      font-size: 0.75rem;
+      text-align: center;
+      color: #9ca3af;
+    }
+
+    .footer-note span {
+      color: #a5b4fc;
+      font-weight: 500;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 22px 18px 18px;
+      }
+      .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <div class="card">
+      <div class="card-header">
+        <div class="title-area">
+          <h1>Pay Gym Fees</h1>
+          <p>Enter member ID and amount to complete this month’s payment.</p>
+        </div>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          Secure payment
+        </div>
+      </div>
+
+      <div class="plan-tag">
+        <span></span>
+        Current cycle: <strong> Monthly membership</strong>
+      </div>
+
+      <form action="fee.php" method="POST" id="feeForm" autocomplete="off">
+        <div class="field-group">
+          <label for="member_id">Member ID</label>
+          <div class="input-wrapper">
+            <input
+              type="number"
+              id="member_id"
+              name="member_id"
+              placeholder="Enter member ID"
+              required
+              min="1"
+            >
+          </div>
+          <p class="hint">Use the unique ID generated at registration.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="amount">Amount</label>
+            <div class="input-wrapper">
+              <span class="prefix">₹</span>
+              <input
+                type="number"
+                id="amount"
+                name="amount"
+                class="amount-input"
+                placeholder="0.00"
+                step="0.01"
+                min="0"
+                required
+              >
+              <span class="unit">INR</span>
+            </div>
+            <p class="hint">Enter the fee for this billing period.</p>
+          </div>
+        </div>
+
+        <div class="summary-bar" id="summaryBar">
+          <span class="summary-label">Amount to pay</span>
+          <span class="summary-value zero" id="summaryAmount">₹0.00</span>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="button-primary">
+            Pay fee
+          </button>
+          <p class="footer-note">
+            Payments are recorded instantly to your <span>membership account</span>.
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Live update of summary amount
+    const amountInput = document.getElementById('amount');
+    const summaryAmount = document.getElementById('summaryAmount');
+    const summaryBar = document.getElementById('summaryBar');
+
+    function formatCurrency(value) {
+      if (!value || isNaN(value)) return "₹0.00";
+      return "₹" + Number(value).toFixed(2);
+    }
+
+    amountInput.addEventListener('input', () => {
+      const value = parseFloat(amountInput.value);
+      summaryAmount.textContent = formatCurrency(value);
+
+      if (!value || value <= 0) {
+        summaryAmount.classList.remove('positive');
+        summaryAmount.classList.add('zero');
+      } else {
+        summaryAmount.classList.remove('zero');
+        summaryAmount.classList.add('positive');
+      }
+    });
+
+    // Basic front-end validation feedback (optional)
+    const form = document.getElementById('feeForm');
+    form.addEventListener('submit', (e) => {
+      const memberId = document.getElementById('member_id').value.trim();
+      const amountVal = parseFloat(amountInput.value);
+
+      if (!memberId || !amountVal || amountVal <= 0) {
+        e.preventDefault();
+        summaryBar.style.boxShadow = "0 0 0 1px rgba(248, 113, 113, 0.7)";
+        summaryBar.style.borderColor = "rgba(248, 113, 113, 0.7)";
+        setTimeout(() => {
+          summaryBar.style.boxShadow = "";
+          summaryBar.style.borderColor = "rgba(56, 189, 248, 0.2)";
+        }, 900);
+      }
+    });
+  </script>
+</body>
+</html>

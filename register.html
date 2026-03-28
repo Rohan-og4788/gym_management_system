@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gym Member Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top left, #1f2933, #020617 55%, #0f172a);
+      color: #e5e7eb;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .card {
+      position: relative;
+      background: rgba(15, 23, 42, 0.92);
+      border-radius: 18px;
+      padding: 28px 24px 26px;
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(148, 163, 184, 0.12);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(
+        from 140deg,
+        rgba(56, 189, 248, 0.2),
+        rgba(129, 140, 248, 0.35),
+        rgba(236, 72, 153, 0.18),
+        transparent 65%
+      );
+      opacity: 0.9;
+      z-index: -2;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: 16px;
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.9), #020617);
+      z-index: -1;
+    }
+
+    .card-header {
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .card-title {
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #f9fafb;
+    }
+
+    .card-subtitle {
+      margin-top: 4px;
+      font-size: 0.83rem;
+      color: #9ca3af;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.13);
+      color: #bbf7d0;
+      font-size: 0.7rem;
+      margin-top: 10px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.7);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper span.icon {
+      position: absolute;
+      left: 10px;
+      font-size: 0.95rem;
+      color: #9ca3af;
+      pointer-events: none;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 11px 10px 32px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.8);
+      color: #f9fafb;
+      font-size: 0.9rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, transform 0.05s ease;
+      outline: none;
+    }
+
+    input::placeholder {
+      color: #6b7280;
+      font-size: 0.85rem;
+    }
+
+    input:focus {
+      border-color: rgba(129, 140, 248, 0.95);
+      box-shadow:
+        0 0 0 1px rgba(129, 140, 248, 0.95),
+        0 0 24px rgba(129, 140, 248, 0.35);
+      background: rgba(15, 23, 42, 0.98);
+      transform: translateY(-0.5px);
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-top: 1px;
+    }
+
+    .button-row {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: linear-gradient(135deg, #4f46e5, #ec4899);
+      color: #f9fafb;
+      box-shadow:
+        0 14px 30px rgba(79, 70, 229, 0.55),
+        0 0 0 1px rgba(248, 250, 252, 0.05);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    button[type="submit"]:hover {
+      filter: brightness(1.05);
+      box-shadow:
+        0 18px 40px rgba(79, 70, 229, 0.75),
+        0 0 0 1px rgba(248, 250, 252, 0.08);
+      transform: translateY(-1px);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow:
+        0 10px 22px rgba(79, 70, 229, 0.55),
+        0 0 0 1px rgba(248, 250, 252, 0.12);
+    }
+
+    .footnote {
+      font-size: 0.75rem;
+      text-align: center;
+      color: #9ca3af;
+    }
+
+    .footnote a {
+      color: #a5b4fc;
+      text-decoration: none;
+    }
+
+    .footnote a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 22px 18px 20px;
+      }
+
+      .card-title {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <div class="card-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          New member registration
+        </div>
+        <h1 class="card-title">Join Our Gym</h1>
+        <p class="card-subtitle">Fill in your details to register and we’ll confirm your membership by email.</p>
+      </div>
+
+      <form action="register.php" method="POST">
+        <div class="field-group">
+          <label for="name">Full name</label>
+          <div class="input-wrapper">
+            <span class="icon">👤</span>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="email">Email address</label>
+          <div class="input-wrapper">
+            <span class="icon">📧</span>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+          <p class="hint">We’ll send your confirmation and login details here.</p>
+        </div>
+
+        <div class="field-group">
+          <label for="phone">Phone number</label>
+          <div class="input-wrapper">
+            <span class="icon">📱</span>
+            <input type="text" id="phone" name="phone" placeholder="+91 98765 43210" required>
+          </div>
+          <p class="hint">WhatsApp number preferred for faster updates.</p>
+        </div>
+
+        <div class="button-row">
+          <button type="submit">Register now</button>
+          
+          <p class="footnote">
+            By registering, you agree to our
+            <a href="#">terms</a> &amp; <a href="#">privacy policy</a>.
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gym Attendance</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top left, #0b1120, #020617 55%, #111827);
+      color: #e5e7eb;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .container {
+      position: relative;
+      margin: 0 auto;
+      background: rgba(15, 23, 42, 0.95);
+      padding: 24px 26px 22px;
+      border-radius: 18px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(
+        from 200deg,
+        rgba(56, 189, 248, 0.28),
+        rgba(129, 140, 248, 0.35),
+        rgba(236, 72, 153, 0.22),
+        transparent 65%
+      );
+      opacity: 0.9;
+      z-index: -2;
+    }
+
+    .container::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.96), #020617);
+      z-index: -1;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .title-block h1 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #f9fafb;
+      letter-spacing: 0.04em;
+    }
+
+    .title-block p {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+      font-size: 0.72rem;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+    }
+
+    .badge-text {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    thead {
+      background: rgba(15, 23, 42, 1);
+    }
+
+    th, td {
+      padding: 10px 10px;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    th {
+      color: #e5e7eb;
+      border-bottom: 1px solid rgba(55, 65, 81, 0.9);
+      font-weight: 500;
+    }
+
+    tbody tr {
+      background: rgba(17, 24, 39, 0.98);
+      transition: background 0.16s ease, transform 0.06s ease;
+    }
+
+    tbody tr:nth-child(odd) {
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    tbody tr:hover {
+      background: rgba(30, 64, 175, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .member-id {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .member-name {
+      color: #cbd5f5;
+    }
+
+    .attendance-actions {
+      display: inline-flex;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition:
+        background 0.16s ease,
+        color 0.16s ease,
+        box-shadow 0.16s ease,
+        transform 0.05s ease,
+        border-color 0.16s ease;
+    }
+
+    .btn-present {
+      background: rgba(34, 197, 94, 0.16);
+      color: #bbf7d0;
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+
+    .btn-absent {
+      background: rgba(248, 113, 113, 0.16);
+      color: #fecaca;
+      border-color: rgba(248, 113, 113, 0.4);
+    }
+
+    .btn-present.inactive,
+    .btn-absent.inactive {
+      background: rgba(31, 41, 55, 0.95);
+      color: #9ca3af;
+      border-color: rgba(75, 85, 99, 0.9);
+    }
+
+    .btn-present.active {
+      background: #22c55e;
+      color: #022c22;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.4);
+    }
+
+    .btn-absent.active {
+      background: #ef4444;
+      color: #fef2f2;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.4);
+    }
+
+    .submit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .summary-text {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #4f46e5, #22c55e);
+      color: #f9fafb;
+      padding: 8px 20px;
+      font-size: 0.9rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 500;
+      box-shadow:
+        0 16px 32px rgba(79, 70, 229, 0.75),
+        0 0 0 1px rgba(248, 250, 252, 0.08);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    .btn-submit:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow:
+        0 20px 40px rgba(79, 70, 229, 0.85),
+        0 0 0 1px rgba(248, 250, 252, 0.14);
+    }
+
+    .btn-submit:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow:
+        0 10px 24px rgba(79, 70, 229, 0.7),
+        0 0 0 1px rgba(248, 250, 252, 0.16);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+
+      .container {
+        padding: 18px 14px 16px;
+      }
+
+      th, td {
+        font-size: 0.8rem;
+        padding: 8px 6px;
+      }
+
+      .attendance-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        padding: 5px 8px;
+        font-size: 0.75rem;
+      }
+
+      .submit-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn-submit {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <div class="container">
+      <div class="header">
+        <div class="title-block">
+          <h1>Gym Attendance</h1>
+          <p>Mark today’s status for each member quickly.</p>
+        </div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span class="badge-text">Today</span>
+        </div>
+      </div>
+
+      <form id="attendanceForm">
+        <table>
+          <thead>
+            <tr>
+              <th>Member ID</th>
+              <th>Name</th>
+              <th>Mark Attendance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="member-id">G001</td>
+              <td class="member-name">Rahul Sharma</td>
+              <td>
+                <div class="attendance-actions">
+                  <button type="button" class="btn btn-present inactive" data-member="G001" data-status="present">
+                    Present
+                  </button>
+                  <button type="button" class="btn btn-absent inactive" data-member="G001" data-status="absent">
+                    Absent
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="member-id">G002</td>
+              <td class="member-name">Priya Singh</td>
+              <td>
+                <div class="attendance-actions">
+                  <button type="button" class="btn btn-present inactive" data-member="G002" data-status="present">
+                    Present
+                  </button>
+                  <button type="button" class="btn btn-absent inactive" data-member="G002" data-status="absent">
+                    Absent
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="member-id">G003</td>
+              <td class="member-name">Amit Patil</td>
+              <td>
+                <div class="attendance-actions">
+                  <button type="button" class="btn btn-present inactive" data-member="G003" data-status="present">
+                    Present
+                  </button>
+                  <button type="button" class="btn btn-absent inactive" data-member="G003" data-status="absent">
+                    Absent
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Add more rows here -->
+          </tbody>
+        </table>
+
+        <div class="submit-row">
+          <p class="summary-text" id="summaryText">No members selected yet.</p>
+          <button type="submit" class="btn-submit">Submit attendance</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.attendance-actions .btn');
+    const summaryText = document.getElementById('summaryText');
+
+    function updateSummary() {
+      const rows = document.querySelectorAll('tbody tr');
+      let presentCount = 0;
+      let absentCount = 0;
+
+      rows.forEach(row => {
+        const actions = row.querySelector('.attendance-actions');
+        const status = actions.dataset.value;
+        if (status === 'present') presentCount++;
+        if (status === 'absent')  absentCount++;
+      });
+
+      if (presentCount === 0 && absentCount === 0) {
+        summaryText.textContent = 'No members selected yet.';
+      } else {
+        summaryText.textContent = `Present: ${presentCount} | Absent: ${absentCount}`;
+      }
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const parent = btn.closest('.attendance-actions');
+        const presentBtn = parent.querySelector('.btn-present');
+        const absentBtn  = parent.querySelector('.btn-absent');
+
+        presentBtn.classList.remove('active');
+        absentBtn.classList.remove('active');
+        presentBtn.classList.add('inactive');
+        absentBtn.classList.add('inactive');
+
+        btn.classList.remove('inactive');
+        btn.classList.add('active');
+
+        parent.dataset.value = btn.dataset.status;
+
+        updateSummary();
+      });
+    });
+
+    document.getElementById('attendanceForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const rows = document.querySelectorAll('tbody tr');
+      const result = [];
+
+      rows.forEach(row => {
+        const id = row.children[0].textContent.trim();
+        const name = row.children[1].textContent.trim();
+        const actions = row.querySelector('.attendance-actions');
+        const status = actions.dataset.value || 'not-marked';
+
+        result.push({ id, name, status });
+      });
+
+      console.log(result);
+      alert('Attendance submitted! Open console to see details.');
+    });
+  </script>
+</body>
+</html>
